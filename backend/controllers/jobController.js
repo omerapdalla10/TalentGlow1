@@ -1,4 +1,4 @@
-  import * as factory from "./handlerFactory.js";
+import * as factory from "./handlerFactory.js";
 import JobPost from "../models/jobpost.js";
 import { AppError } from "../utils/app-error.js";
 

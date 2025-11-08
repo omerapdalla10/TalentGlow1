@@ -23,6 +23,21 @@ const employerSchema = mongoose.Schema({
             enum: ['Remote', 'Somalia', 'Kenya'],
             default: 'Remote',
         },
+        employmentTypePreference: {
+            type: String,
+            enum: ['Full-time', 'Part-time', 'Contract', 'Freelance'],
+            default: 'Full-time',
+        },
+        experienceLevelPreference: {
+            type: String,
+            enum: ['Entry', 'Mid', 'Senior', 'Expert'],
+            required: false,
+        },
+        availabilityPreference: {
+            type: String,
+            enum: ['Immediate', '1-2 Weeks', '2-4 Weeks', 'More than 4 Weeks'],
+            default: '2-4 Weeks',
+        },
     },
     jobPosts: [{
         type: mongoose.Schema.Types.ObjectId,

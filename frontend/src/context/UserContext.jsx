@@ -1,10 +1,12 @@
 import React, { createContext, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 export const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [sessionTimeout, setSessionTimeout] = useState(null);
+  const location = useLocation();
 
   // Session timeout duration (24 hours in milliseconds)
   const SESSION_TIMEOUT_DURATION = 24 * 60 * 60 * 1000;
@@ -39,8 +41,10 @@ export const UserProvider = ({ children }) => {
         console.error("Error parsing user data:", error);
         logout();
       }
+    } else {
+      setUser(null);
     }
-  }, []);
+  }, [location.pathname]);
 
   const setupSessionTimeout = (loginTime) => {
     if (loginTime) {

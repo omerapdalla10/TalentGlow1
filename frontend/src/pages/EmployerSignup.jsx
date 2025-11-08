@@ -4,6 +4,7 @@ import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import Select from 'react-select';
 import imgLogo from '../assets/Logo.png';
+import { toast } from 'react-toastify';
 
 const industryOptions = [
     { value: 'Technology', label: 'Technology' },
@@ -27,8 +28,20 @@ function EmployerSignup() {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [selectedIndustries, setSelectedIndustries] = useState([]);
     const [otherIndustry, setOtherIndustry] = useState('');
-    const [error, setError] = useState(''); // State for error messages
+    
+    // New state variables for additional employer fields
+    const [companySize, setCompanySize] = useState('');
+    const [companyType, setCompanyType] = useState('');
+
+    const [budgetMin, setBudgetMin] = useState('');
+    const [budgetMax, setBudgetMax] = useState('');
+    const [employmentTypePreference, setEmploymentTypePreference] = useState('');
+    const [experienceLevelPreference, setExperienceLevelPreference] = useState('');
+    const [availabilityPreference, setAvailabilityPreference] = useState('');
+    
     const navigate = useNavigate(); // Initialize navigate hook
+    // Add loading state
+    const [loading, setLoading] = useState(false);
 
     const validatePhoneNumber = (number) => {
         if (!number) return false;
@@ -38,15 +51,13 @@ function EmployerSignup() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setError('');
-
         if (password !== confirmPassword) {
-            setError('Passwords do not match.');
+            toast.error('Passwords do not match.');
             return;
         }
 
         if (!validatePhoneNumber(phoneNumber)) {
-            setError('Please enter a valid phone number.');
+            toast.error('Please enter a valid phone number.');
             return;
         }
 
@@ -61,6 +72,7 @@ function EmployerSignup() {
 
 
         try {
+            setLoading(true);
             const requestBody = {
                 email,
                 password,
@@ -85,14 +97,17 @@ function EmployerSignup() {
             if (response.ok) {  
                 console.log('Registration successful:', data);
                 localStorage.setItem('jwtToken', data.token);
+                toast.success('Registration successful! Please check your email to verify your account before logging in.');
                 navigate('/Login');
             } else {
                 console.error('Registration failed:', data);
-                setError(data.message || data.error || 'Registration failed. Please try again.');
+                toast.error(data.message || data.error || 'Registration failed. Please try again.');
             }
         } catch (err) {
             console.error('Error during registration:', err);
-            setError('An unexpected error occurred. Please try again later.');
+            toast.error('An unexpected error occurred. Please try again later.');
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -122,48 +137,63 @@ function EmployerSignup() {
                         <p className="text-gray-700 text-sm">Create an account to start finding top talent.</p>
                     </div>
                     <div className="px-8 pb-8 pt-2">
-                        <form className="space-y-5" onSubmit={handleSubmit}> {/* Add onSubmit handler */}
-                            {/* Full Name */}
+                        {loading ? <EmployerSignupSkeleton /> : (
+                        <form className="space-y-6" onSubmit={handleSubmit}>
+                            {/* Company Name */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 1115 0v.75a.75.75 0 01-.75.75h-13.5a.75.75 0 01-.75-.75v-.75z" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 21V7a2 2 0 012-2h2a2 2 0 012 2v14M13 21V3a2 2 0 012-2h2a2 2 0 012 2v18" />
                                         </svg>
                                     </span>
                                     <input
                                         type="text"
-                                        placeholder="Full Name"
-                                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                        placeholder="Company Name"
+                                        className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
                                         value={fullName}
                                         onChange={(e) => setFullName(e.target.value)}
                                         required
                                     />
                                 </div>
                             </div>
-                            {/* Company Name */}
+                            {/* Email Address */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 21V7a2 2 0 012-2h2a2 2 0 012 2v14M13 21V3a2 2 0 012-2h2a2 2 0 012 2v18" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75m19.5 0v.243a2.25 2.25 0 01-.876 1.797l-7.5 5.625a2.25 2.25 0 01-2.748 0l-7.5-5.625A2.25 2.25 0 012.25 6.993V6.75" />
                                         </svg>
                                     </span>
-                                    <input
-                                        type="text"
-                                        placeholder="Company Name LLC"
-                                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
-                                        value={companyName}
-                                        onChange={(e) => setCompanyName(e.target.value)}
-                                        required
-                                    />
+                                                                            <input
+                                            type="email"
+                                            placeholder="Email Address"
+                                            className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            required
+                                        />
                                 </div>
+                            </div>
+                            {/* Phone Number */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <PhoneInput
+                                    placeholder="Enter phone number"
+                                    value={phoneNumber}
+                                    onChange={setPhoneNumber}
+                                    className="w-full pr-10 pl-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    defaultCountry="SO"
+                                    required
+                                />
+
+                                <p className="text-xs text-gray-500 mt-2">Select your country code and enter your phone number.</p>
                             </div>
                             {/* Location */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Location *</label>
                                 <div className="relative">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
@@ -174,7 +204,7 @@ function EmployerSignup() {
                                     <select
                                         value={location}
                                         onChange={(e) => setLocation(e.target.value)}
-                                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900 appearance-none"
+                                        className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900 appearance-none"
                                         required
                                     >
                                         <option value="">Select Location</option>
@@ -188,24 +218,11 @@ function EmployerSignup() {
                                         </svg>
                                     </span>
                                 </div>
-                                <p className="text-xs text-gray-500 mt-1">Please select your location</p>
-                            </div>
-                            {/* Phone Number */}
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                                <PhoneInput
-                                    placeholder="Enter phone number"
-                                    value={phoneNumber}
-                                    onChange={setPhoneNumber}
-                                    className="w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
-                                    defaultCountry="SO"
-                                />
-
-                                <p className="text-xs text-gray-500 mt-1">Select your country code and enter your phone number.</p>
+                                <p className="text-xs text-gray-500 mt-2">Please select your location</p>
                             </div>
                             {/* Industry */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Industry</label>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Industry *</label>
                                 <Select
                                     isMulti
                                     options={industryOptions}
@@ -214,13 +231,14 @@ function EmployerSignup() {
                                     onChange={setSelectedIndustries}
                                     value={selectedIndustries}
                                     placeholder="Select industries..."
+                                    required
                                 />
                                 {selectedIndustries.some(opt => opt.value === 'Other') && (
-                                    <div className="mt-2">
+                                    <div className="mt-3">
                                         <input
                                             type="text"
                                             placeholder="Please specify your industry"
-                                            className="w-full pl-3 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                            className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
                                             value={otherIndustry}
                                             onChange={(e) => setOtherIndustry(e.target.value)}
                                             required={selectedIndustries.some(opt => opt.value === 'Other')}
@@ -228,34 +246,127 @@ function EmployerSignup() {
                                     </div>
                                 )}
                             </div>
-                            {/* Email Address */}
+                            {/* Company Size */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                                <div className="relative">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25H4.5a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75m19.5 0v.243a2.25 2.25 0 01-.876 1.797l-7.5 5.625a2.25 2.25 0 01-2.748 0l-7.5-5.625A2.25 2.25 0 012.25 6.993V6.75" />
-                                        </svg>
-                                    </span>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Company Size *</label>
+                                <select
+                                    value={companySize}
+                                    onChange={(e) => setCompanySize(e.target.value)}
+                                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    required
+                                >
+                                    <option value="">Select Company Size</option>
+                                    <option value="1-10">1-10 employees</option>
+                                    <option value="11-50">11-50 employees</option>
+                                    <option value="51-200">51-200 employees</option>
+                                    <option value="201-500">201-500 employees</option>
+                                    <option value="500+">500+ employees</option>
+                                </select>
+                            </div>
+
+                            {/* Company Type */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Company Type *</label>
+                                <select
+                                    value={companyType}
+                                    onChange={(e) => setCompanyType(e.target.value)}
+                                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    required
+                                >
+                                    <option value="">Select Company Type</option>
+                                    <option value="Startup">Startup</option>
+                                    <option value="SME">SME</option>
+                                    <option value="Corporation">Corporation</option>
+                                    <option value="Government">Government</option>
+                                    <option value="NGO">NGO</option>
+                                </select>
+                            </div>
+
+                    
+
+                            {/* Budget Range */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Expected Budget Range (Yearly) *</label>
+                                <div className="flex gap-2">
                                     <input
-                                        type="email"
-                                        placeholder="Email Address"
-                                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
+                                        type="number"
+                                        placeholder="Min"
+                                        className="w-1/2 pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                        value={budgetMin}
+                                        onChange={(e) => setBudgetMin(e.target.value)}
+                                        required
+                                    />
+                                    <input
+                                        type="number"
+                                        placeholder="Max"
+                                        className="w-1/2 pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                        value={budgetMax}
+                                        onChange={(e) => setBudgetMax(e.target.value)}
                                         required
                                     />
                                 </div>
                             </div>
+
+                            {/* Employment Type Preference */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Employment Type *</label>
+                                <select
+                                    value={employmentTypePreference}
+                                    onChange={(e) => setEmploymentTypePreference(e.target.value)}
+                                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    required
+                                >
+                                    <option value="">Select Employment Type</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Freelance">Freelance</option>
+                                </select>
+                            </div>
+
+                            {/* Experience Level Preference */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Experience Level *</label>
+                                <select
+                                    value={experienceLevelPreference}
+                                    onChange={(e) => setExperienceLevelPreference(e.target.value)}
+                                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    required
+                                >
+                                    <option value="">Select Experience Level</option>
+                                    <option value="Entry">Entry Level</option>
+                                    <option value="Mid">Mid Level</option>
+                                    <option value="Senior">Senior Level</option>
+                                    <option value="Expert">Expert Level</option>
+                                </select>
+                            </div>
+
+                            {/* Availability Preference */}
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-2">When do you need the talent? *</label>
+                                <select
+                                    value={availabilityPreference}
+                                    onChange={(e) => setAvailabilityPreference(e.target.value)}
+                                    className="w-full pl-3 pr-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                    required
+                                >
+                                    <option value="">Select Availability</option>
+                                    <option value="Immediate">Immediate</option>
+                                    <option value="1-2 Weeks">1-2 Weeks</option>
+                                    <option value="2-4 Weeks">2-4 Weeks</option>
+                                    <option value="More than 4 Weeks">More than 4 Weeks</option>
+                                </select>
+                            </div>
+
                             {/* Passwords */}
                             <div className="flex flex-col md:flex-row gap-4">
                                 <div className="w-full">
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Password *</label>
                                     <div className="relative">
                                         <input
                                             type={showPassword ? "text" : "password"}
                                             placeholder="********"
-                                            className="w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                            className="w-full pr-10 pl-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             required
@@ -275,12 +386,12 @@ function EmployerSignup() {
                                     </div>
                                 </div>
                                 <div className="w-full">
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Confirm Password *</label>
                                     <div className="relative">
                                         <input
                                             type={showConfirm ? "text" : "password"}
                                             placeholder="********"
-                                            className="w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
+                                            className="w-full pr-10 pl-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1] text-gray-900"
                                             value={confirmPassword}
                                             onChange={(e) => setConfirmPassword(e.target.value)}
                                             required
@@ -300,10 +411,11 @@ function EmployerSignup() {
                                     </div>
                                 </div>
                             </div>
-                            {error && <p className="text-red-500 text-sm mt-2">{error}</p>} {/* Display error message */}
+                            
                             {/* Create Account Button */}
                             <button type="submit" className="w-full bg-[#0033A1] text-white font-normal rounded-md py-3 mt-2 hover:bg-[#0033A1]/90 transition text-base">Create Account</button>
                         </form>
+                        )}
                         <div className="text-center text-xs text-gray-500 mt-4">
                             Already have an account? <a href="/login" className="text-[#0033A1] font-semibold hover:underline">Login</a>
                         </div>
@@ -311,6 +423,23 @@ function EmployerSignup() {
                 </div>
             </div>
         </>
+    );
+}
+
+// Skeleton Loader Component
+function EmployerSignupSkeleton() {
+    return (
+        <div className="animate-pulse">
+            {/* Skeleton for each form field */}
+            {[...Array(13)].map((_, idx) => (
+                <div key={idx} className="mb-6">
+                    <div className="h-4 w-32 bg-gray-200 rounded mb-2" />
+                    <div className="h-12 w-full bg-gray-100 rounded" />
+                </div>
+            ))}
+            {/* Skeleton for button */}
+            <div className="h-12 w-full bg-gray-300 rounded mt-2" />
+        </div>
     );
 }
 

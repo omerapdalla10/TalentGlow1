@@ -29,31 +29,22 @@ function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="flex flex-row  flex-wrap sm:flex-row gap-4 sm:gap-20 text-gray-700 text-xs sm:text-sm mt-2">
-            <div className="flex items-center gap-2">
-              <svg className="w-5 sm:w-6 h-5 sm:h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.134l-1.498.999a12.01 12.01 0 003.37 3.37l.999-1.498a1 1 0 011.134-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-              <div className='flex flex-col gap-1'>
-                <span>Tel </span>
-                <span>9876543210</span>
-              </div>
+          <div className="flex flex-row gap-35 text-gray-700 text-xs sm:text-sm mt-2 items-center">
+            <div className="flex items-center gap-1">
+              <svg className="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.134l-1.498.999a12.01 12.01 0 003.37 3.37l.999-1.498a1 1 0 011.134-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              <span>Tel: 9876543210</span>
             </div>
-            <div className="flex items-center gap-2">
-              <svg className="w-5 sm:w-6 h-5 sm:h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 4v6a2 2 0 002 2h14a2 2 0 002-2v-6m-18 0l9 5l9-5"></path></svg>
-              <span>Mail unreal@outlook.com</span>
+            <div className="flex items-center gap-1">
+              <svg className="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-18 4v6a2 2 0 002 2h14a2 2 0 002-2v-6m-18 0l9 5l9-5"></path></svg>
+              <span>Email: unreal@outlook.com</span>
             </div>
-            <div className="flex items-center gap-2">
-              <svg className="w-5 sm:w-6 h-5 sm:h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-              <div className='flex flex-col gap-1'>
-                <span>Address </span>
-                <span className='text-gray-500 text-xs sm:text-sm w-32 sm:w-40'>706 Campfire, CT 06450</span>
-              </div>
+            <div className="flex items-center gap-4">
+              <svg className="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span className='w-40 '>706 Campfire, CT 06450</span>
             </div>
-            <div className="flex items-center gap-2">
-              <svg className="w-5 sm:w-6 h-5 sm:h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V4a1 1 0 011-1h3a1 1 0 011 1v2m-4 0h4m-4 6h.01m-6.5-.01v.01m6.5-.01v.01m-6.5-.01v.01m6.5-.01v.01M9 20h6c0-1.559-.524-3.031-1.688-4.243L13 13l-1.312 1.757C10.524 16.969 10 18.441 10 20z"></path></svg>
-              <div className='flex flex-col'>
-                <span>Fax </span>
-                <span className='text-gray-500 text-xs sm:text-sm w-32 sm:w-40'>+1-000-0000</span>
-              </div>
+            <div className="flex items-center gap-4">
+              <svg className="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V4a1 1 0 011-1h3a1 1 0 011 1v2m-4 0h4m-4 6h.01m-6.5-.01v.01m6.5-.01v.01m-6.5-.01v.01m6.5-.01v.01M9 20h6c0-1.559-.524-3.031-1.688-4.243L13 13l-1.312 1.757C10.524 16.969 10 18.441 10 20z"></path></svg>
+              <span className='w-40 '>Fax: <br />+1-000-0000</span>
             </div>
           </div>
         </div>

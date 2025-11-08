@@ -25,6 +25,11 @@ const jobPostSchema = mongoose.Schema({
         enum: ['Remote', 'Somalia', 'Kenya'],
         default: 'Remote',
     },
+    employmentType: {
+        type: String,
+        enum: ['Full-time', 'Part-time', 'Contract', 'Freelance'],
+        default: 'Full-time',
+    },
     status: {
         type: String,
         enum: ['Open', 'Closed', 'Filled'],

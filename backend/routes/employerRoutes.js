@@ -15,4 +15,5 @@ router
 
 router.get("/jobs", employerController.getAllEmployerJobs);
 router.get("/match-talents", employerController.getMatchTalents);
+router.get("/jobs/:jobId/talents", employerController.getTalentsForJob);
 export default router;

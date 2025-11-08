@@ -10,8 +10,10 @@ export const createjobPostValidationSchema = Joi.object({
         'any.required': 'Please provide a description'
     }),
     requiredSkills: Joi.array().items(Joi.string()),
+    experience: Joi.number().min(0),
     budget: Joi.number().min(0),
     location: Joi.string().valid('Remote', 'Somalia', 'Kenya').default('Remote'),
+    employmentType: Joi.string().valid('Full-time', 'Part-time', 'Contract', 'Freelance').default('Full-time'),
     status: Joi.string().valid('Open', 'Closed', 'Filled').default('Open')
 });
 
@@ -26,6 +28,7 @@ export const updatejobPostValidationSchema = Joi.object({
     experience: Joi.number().min(0),
     budget: Joi.number().min(0),
     location: Joi.string().valid('Remote', 'Somalia', 'Kenya'),
+    employmentType: Joi.string().valid('Full-time', 'Part-time', 'Contract', 'Freelance'),
     status: Joi.string().valid('Open', 'Closed', 'Filled'),
     matchedTalents: Joi.array().items(Joi.string().hex().length(24))
 }).min(1).messages({

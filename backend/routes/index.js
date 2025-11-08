@@ -11,10 +11,13 @@ const router = express.Router();
 
 router.use('/auth', authRoutes); 
 
+// Public routes (no authentication required)
+router.use("/jobs",jobRoutes)
+
+// Protected routes (authentication required)
 router.use(protect)
 router.use('/users', userRoutes); 
 router.use("/employers",employerRoutes)
-router.use("/jobs",jobRoutes)
 router.use("/talents", talentRoutes)
 router.use("/admin", adminRoutes);
 

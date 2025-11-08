@@ -29,7 +29,7 @@ const Hire = () => {
         </div>
       </div>
       <div className="text-center text-xs text-gray-500 mt-2">
-        Already have an account? <a onClick={() => navigate('/Singup')} href="/Singup" className="text-[#0033A1] font-semibold hover:underline">Login</a>
+        Already have an account? <a onClick={() => navigate('/Login')} href="/Login" className="text-[#0033A1] font-semibold hover:underline">Login</a>
       </div>
     </div>
   );

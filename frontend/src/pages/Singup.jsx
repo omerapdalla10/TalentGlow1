@@ -4,6 +4,7 @@ import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import Select from 'react-select';
 import imgLogo from '../assets/Logo.png';
+import { toast } from 'react-toastify';
 
 const skillOptions = [
     { value: 'React', label: 'React' },
@@ -27,7 +28,19 @@ function Singup() {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [experience, setExperience] = useState('0'); // Default to 0 years
     const [location, setLocation] = useState('Somalia'); // Default location
-    const [error, setError] = useState('');
+    
+    // New state variables for additional talent fields
+    const [expectedSalary, setExpectedSalary] = useState('');
+    const [employmentType, setEmploymentType] = useState('');
+    const [languages, setLanguages] = useState([]);
+    const [educationLevel, setEducationLevel] = useState('');
+    const [availability, setAvailability] = useState('');
+    const [workPreferences, setWorkPreferences] = useState({
+        remoteWork: true,
+        travelWillingness: false,
+        relocationWillingness: false
+    });
+    
   const navigate = useNavigate();
 
     // Helper function to validate phone number format
@@ -38,17 +51,16 @@ function Singup() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError(''); // Clear previous errors
 
         // Validate passwords match
         if (password !== confirmPassword) {
-            setError('Passwords do not match.');
+            toast.error('Passwords do not match.');
             return;
         }
 
         // Validate phone number
         if (!validatePhoneNumber(phoneNumber)) {
-            setError('Please enter a valid phone number (e.g., +1234567890 or 0712345678).');
+            toast.error('Please enter a valid phone number (e.g., +1234567890 or 0712345678).');
             return;
         }
 
@@ -86,19 +98,14 @@ function Singup() {
             const registerData = await registerResponse.json();
 
             if (registerResponse.ok) {
-                console.log('Registration successful:', registerData);
-                
-                // Show success message and redirect to login
-                alert('Registration successful! Please check your email to verify your account before logging in.');
+                toast.success('Registration successful! Please check your email to verify your account before logging in.');
                 navigate('/Login');
                 
             } else {
-                console.error('Registration failed:', registerData);
-                setError(registerData.message || 'Registration failed. Please check your details.');
+                toast.error(registerData.message || 'Registration failed. Please check your details.');
             }
         } catch (err) {
-            console.error('An unexpected error occurred during signup:', err);
-            setError('An unexpected error occurred. Please try again later.');
+            toast.error('An unexpected error occurred. Please try again later.');
         }
     };
 
@@ -123,7 +130,7 @@ function Singup() {
       <div className="bg-white rounded-2xl border border-[#0033A1]/30 shadow-md p-8 w-full max-w-xl mx-4">
         <h2 className="text-3xl font-bold text-center mb-2">Talent Sign Up</h2>
         <p className="text-center text-gray-600 mb-6">Join our community of skilled professionals.</p>
-                    {error && <p className="text-red-500 text-sm text-center mb-4">{error}</p>}
+                    {/* {error && <p className="text-red-500 text-sm text-center mb-4">{error}</p>} */}
                     <form className="space-y-4" onSubmit={handleSubmit}>
           {/* Full Name */}
           <div>
@@ -226,6 +233,136 @@ function Singup() {
                 <option value="Kenya">Kenya</option>
                 <option value="Global">Global</option>
               </select>
+            </div>
+          </div>
+
+          {/* Expected Salary */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Expected Salary (Yearly)</label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <input
+                type="number"
+                placeholder="e.g., 50000"
+                className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1]"
+                value={expectedSalary}
+                onChange={(e) => setExpectedSalary(e.target.value)}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">Enter your expected yearly salary</p>
+          </div>
+
+          {/* Employment Type */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Preferred Employment Type</label>
+            <select
+              value={employmentType}
+              onChange={(e) => setEmploymentType(e.target.value)}
+              className="w-full pl-3 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1]"
+            >
+              <option value="">Select Employment Type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Freelance">Freelance</option>
+            </select>
+          </div>
+
+          {/* Languages */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Languages</label>
+            <div className="flex flex-wrap gap-2 mb-2">
+              {languages.map((language, idx) => (
+                <span key={idx} className="bg-green-100 text-green-700 px-3 py-1 rounded-full flex items-center gap-1 text-xs">
+                  {language}
+                  <button type="button" className="ml-1 text-green-500 hover:text-red-500" onClick={() => setLanguages(languages.filter((_, i) => i !== idx))}>&times;</button>
+                </span>
+              ))}
+            </div>
+            <input
+              type="text"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && e.target.value.trim()) {
+                  if (!languages.includes(e.target.value.trim())) {
+                    setLanguages([...languages, e.target.value.trim()]);
+                  }
+                  e.target.value = '';
+                }
+              }}
+              placeholder="Type a language and press Enter"
+              className="w-full pl-3 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1]"
+            />
+            <p className="text-xs text-gray-500 mt-1">Add languages you can speak/write</p>
+          </div>
+
+          {/* Education Level */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Education Level</label>
+            <select
+              value={educationLevel}
+              onChange={(e) => setEducationLevel(e.target.value)}
+              className="w-full pl-3 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1]"
+            >
+              <option value="">Select Education Level</option>
+              <option value="High School">High School</option>
+              <option value="Bachelor">Bachelor</option>
+              <option value="Master">Master</option>
+              <option value="PhD">PhD</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          {/* Availability */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Availability</label>
+            <select
+              value={availability}
+              onChange={(e) => setAvailability(e.target.value)}
+              className="w-full pl-3 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A1]"
+            >
+              <option value="">Select Availability</option>
+              <option value="Immediate">Immediate</option>
+              <option value="1-2 Weeks">1-2 Weeks</option>
+              <option value="2-4 Weeks">2-4 Weeks</option>
+              <option value="More than 4 Weeks">More than 4 Weeks</option>
+            </select>
+          </div>
+
+          {/* Work Preferences */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Work Preferences</label>
+            <div className="space-y-2">
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  checked={workPreferences.remoteWork}
+                  onChange={(e) => setWorkPreferences({...workPreferences, remoteWork: e.target.checked})}
+                  className="mr-2"
+                />
+                <span className="text-sm">Willing to work remotely</span>
+              </label>
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  checked={workPreferences.travelWillingness}
+                  onChange={(e) => setWorkPreferences({...workPreferences, travelWillingness: e.target.checked})}
+                  className="mr-2"
+                />
+                <span className="text-sm">Willing to travel</span>
+              </label>
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  checked={workPreferences.relocationWillingness}
+                  onChange={(e) => setWorkPreferences({...workPreferences, relocationWillingness: e.target.checked})}
+                  className="mr-2"
+                />
+                <span className="text-sm">Willing to relocate</span>
+              </label>
             </div>
           </div>
 

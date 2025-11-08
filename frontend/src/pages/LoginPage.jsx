@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { UserContext } from "../context/UserContext";
+import { toast } from 'react-toastify';
 
 function LoginPage() {
   const [email, setEmail] = useState("");
@@ -55,6 +56,7 @@ function LoginPage() {
         };
         
         login(userData, data.token);
+        toast.success(`Welcome back, ${data.data.user.fullName || data.data.user.email}!`);
 
         // ✅ Add a slight delay before navigation
         setTimeout(() => {
@@ -69,26 +71,12 @@ function LoginPage() {
       } else {
         // Login failed - display error message from the server
         console.error("Login failed:", data);
-
-        // Check if it's an email verification error with verification link
-        if (
-          data.message &&
-          data.message.includes("verification link") &&
-          data.verificationLink
-        ) {
-          setError(data.message);
-          setVerificationLink(data.verificationLink);
-          setShowVerificationLink(true);
-        } else {
-          setError(
-            data.message || "Invalid email or password. Please try again."
-          );
-        }
+        toast.error(data.message || 'Invalid email or password. Please try again.');
       }
     } catch (err) {
       // Network error or other unexpected issues
       console.error("An error occurred during login:", err);
-      setError("An unexpected error occurred. Please try again later.");
+      toast.error('An unexpected error occurred. Please try again later.');
     } finally {
       setIsLoading(false);
     }
@@ -123,15 +111,6 @@ function LoginPage() {
         </p>
         <div className="bg-white rounded-xl shadow-md p-8 w-full max-w-md mx-auto">
           {/* Display error message if present */}
-          {error && (
-            <div
-              className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4"
-              role="alert"
-            >
-              <span className="block sm:inline">{error}</span>
-            </div>
-          )}
-
           {/* Display verification link if available */}
           {showVerificationLink && verificationLink && (
             <div
@@ -210,7 +189,7 @@ function LoginPage() {
           <p className="text-center text-gray-500 text-sm">
             Don&apos;t have an account?{" "}
             <Link
-              to="/signup"
+              to="/Hire"
               className="text-[#0033A1] font-medium hover:underline"
             >
               Sign up

@@ -281,7 +281,7 @@ Talent Glow is a full-stack platform connecting employers with pre-vetted talent
 ```json
 {
   "status": "success",
-  "results": 10,
+  "results": 10,  
   "data": [ { ...jobPost }, ... ]
 }
 ```

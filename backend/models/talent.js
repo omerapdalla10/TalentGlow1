@@ -10,6 +10,40 @@ const talentSchema = mongoose.Schema({
     skills: [String],
     experience: Number,
     availability: String,
+    location: {
+        type: String,
+        enum: ['Remote', 'Somalia', 'Kenya'],
+        default: 'Remote',
+    },
+    expectedSalary: {
+        type: Number,
+        required: false,
+    },
+    employmentType: {
+        type: String,
+        enum: ['Full-time', 'Part-time', 'Contract', 'Freelance'],
+        default: 'Full-time',
+    },
+    languages: [String],
+    educationLevel: {
+        type: String,
+        enum: ['High School', 'Bachelor', 'Master', 'PhD', 'Other'],
+        required: false,
+    },
+    workPreferences: {
+        remoteWork: {
+            type: Boolean,
+            default: true,
+        },
+        travelWillingness: {
+            type: Boolean,
+            default: false,
+        },
+        relocationWillingness: {
+            type: Boolean,
+            default: false,
+        },
+    },
     screeningStatus: {
         type: String,
         enum: ['Pending', 'Approved', 'Rejected'],

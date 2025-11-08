@@ -19,33 +19,32 @@ export const protect = catchAsync(async (req, res, next) => {
     );
   }
 
-  const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
-
-  const currentUser = await User.findById(decoded.id)
-    .populate('employerProfile')
-    .populate('talentProfile');
-    
-  if (!currentUser) {
-    return next(
-      new AppError("The user belonging to this token no longer exists.", 401)
-    );
+  try {
+    const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+    const currentUser = await User.findById(decoded.id)
+      .populate('employerProfile')
+      .populate('talentProfile');
+    if (!currentUser) {
+      return next(
+        new AppError("The user belonging to this token no longer exists.", 401)
+      );
+    }
+    if (currentUser.changedPasswordAfter(decoded.iat)) {
+      return next(
+        new AppError("User recently changed password! Please log in again.", 401)
+      );
+    }
+    console.log('Current user in protect middleware:', {
+      id: currentUser._id,
+      role: currentUser.role,
+      employerProfile: currentUser.employerProfile,
+      employerProfileId: currentUser.employerProfile?._id
+    });
+    req.user = currentUser;
+    next();
+  } catch (err) {
+    return next(new AppError("Invalid or malformed token. Please log in again.", 401));
   }
-
-  if (currentUser.changedPasswordAfter(decoded.iat)) {
-    return next(
-      new AppError("User recently changed password! Please log in again.", 401)
-    );
-  }
-
-  console.log('Current user in protect middleware:', {
-    id: currentUser._id,
-    role: currentUser.role,
-    employerProfile: currentUser.employerProfile,
-    employerProfileId: currentUser.employerProfile?._id
-  });
-
-  req.user = currentUser;
-  next();
 });
 
 export const restrictTo = (...roles) => {
